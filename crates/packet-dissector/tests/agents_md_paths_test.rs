@@ -1,4 +1,5 @@
-//! Checks that every Rust path named in `AGENTS.md` exists in the tree.
+//! Checks that the last identifier of every backticked `::` path in `AGENTS.md`
+//! appears as a token under `crates/`.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -75,6 +76,6 @@ fn agents_md_rust_paths_exist() {
     }
     assert!(
         missing.is_empty(),
-        "AGENTS.md names Rust paths that do not exist: {missing:?}"
+        "AGENTS.md names Rust paths whose last identifier is missing from crates: {missing:?}"
     );
 }
