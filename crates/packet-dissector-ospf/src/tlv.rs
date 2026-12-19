@@ -306,7 +306,7 @@ static TLV_FIELDS: [FieldDescriptor; TLV_FIELD_COUNT] = tlv_fields(
 /// Child fields of a sub-TLV object.
 ///
 /// Identical to [`TLV_FIELDS`] except that nested `sub_tlvs` carry no
-/// further schema, which keeps the descriptor graph acyclic.
+/// further schema.
 static SUB_TLV_FIELDS: [FieldDescriptor; TLV_FIELD_COUNT] =
     tlv_fields(FieldDescriptor::new("sub_tlvs", "Sub-TLVs", FieldType::Array).optional());
 

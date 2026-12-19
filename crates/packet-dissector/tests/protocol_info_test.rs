@@ -4,7 +4,36 @@
 //! `all_field_schemas()` and that every built-in dissector declares the
 //! specifications it implements and where it sits in the stack.
 
+use packet_dissector::field::FieldDescriptor;
 use packet_dissector::registry::DissectorRegistry;
+
+/// Walk `fields` and fail if a `children` slice is one of its ancestors.
+///
+/// Slice identity is `(pointer, length)` so a prefix such as
+/// `PARAM_FIELDS.split_at(...)` is not treated as the parent slice.
+/// Shared child slices are allowed. A cycle is not: recursive walks,
+/// including `FieldDescriptor`'s `PartialEq`, would not terminate.
+fn assert_schema_acyclic(
+    short_name: &str,
+    fields: &'static [FieldDescriptor],
+    ancestors: &mut Vec<(*const FieldDescriptor, usize)>,
+) {
+    if fields.is_empty() {
+        return;
+    }
+    let id = (fields.as_ptr(), fields.len());
+    assert!(
+        !ancestors.contains(&id),
+        "{short_name}: field descriptor schema is cyclic"
+    );
+    ancestors.push(id);
+    for fd in fields {
+        if let Some(children) = fd.children {
+            assert_schema_acyclic(short_name, children, ancestors);
+        }
+    }
+    ancestors.pop();
+}
 
 #[test]
 fn all_protocol_info_matches_all_field_schemas() {
@@ -68,5 +97,14 @@ fn every_registered_dissector_declares_references_and_layer() {
             "{}: layer() must not be None",
             info.short_name
         );
+    }
+}
+
+/// Every registered field schema must be a DAG of `children` slices.
+#[test]
+fn every_registered_field_schema_is_acyclic() {
+    let registry = DissectorRegistry::default();
+    for schema in registry.all_field_schemas() {
+        assert_schema_acyclic(schema.short_name, schema.fields, &mut Vec::new());
     }
 }

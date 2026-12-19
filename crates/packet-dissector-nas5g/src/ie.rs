@@ -937,7 +937,7 @@ named_u8!(
 ///
 /// An N1 SM message is never decoded inside another one, so its
 /// `information_elements` use [`N1_SM_IE_CHILDREN`], which has no
-/// `n1_sm_message`: the schema stays acyclic.
+/// `n1_sm_message`.
 static N1_SM_CHILDREN: &[FieldDescriptor] = &[
     crate::FD_EPD,
     crate::FD_PDU_SESSION_ID,
