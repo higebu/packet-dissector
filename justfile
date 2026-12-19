@@ -17,6 +17,8 @@ check:
     cargo fmt -- --check
     taplo fmt --check
     RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
+    cargo llvm-cov --all-targets --fail-under-lines 90 --lcov --output-path lcov.info
+    python3 .github/scripts/check_justfile_ci.py
 
 # Run tests only
 test:
