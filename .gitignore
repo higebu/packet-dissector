@@ -4,3 +4,4 @@
 *.pcap
 *.pcapng
 *.profraw
+lcov.info
