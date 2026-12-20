@@ -121,8 +121,6 @@ Constants: `HEADER_SIZE` / `MIN_HEADER_SIZE` for sizes, prefixed pattern for typ
 | L4 (TCP/UDP/SCTP) | `ByTcpPort`/`ByUdpPort`/`BySctpPort(u16)` | TCP → DNS |
 | Terminal | `End` | DNS, DHCP |
 
-For port-based dispatch: `packet_dissector_core::dissector::choose_port(src, dst)` (prefers well-known port < 1024).
-
 ### Feature Flags
 
 Each protocol has its own feature flag in `crates/packet-dissector/Cargo.toml`. `default` enables all.
