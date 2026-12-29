@@ -65,7 +65,7 @@ jobs:
           pattern: benchmark-results-*
           merge-multiple: true
           path: results
-      - uses: bencherdev/bencher@45d5d1d6d07b5aa58a2e792ef661137be0d197fe # main
+      - uses: bencherdev/bencher@af88570d35dd3e9e824d23b48dd247e585c1fa49 # main
       - name: Combine benchmark results
         run: |
           ls -la results/
@@ -107,7 +107,7 @@ jobs:
           pattern: benchmark-results-*
           merge-multiple: true
           path: results
-      - uses: bencherdev/bencher@45d5d1d6d07b5aa58a2e792ef661137be0d197fe # main
+      - uses: bencherdev/bencher@af88570d35dd3e9e824d23b48dd247e585c1fa49 # main
       - name: Combine benchmark results
         run: |
           ls -la results/
@@ -134,7 +134,7 @@ jobs:
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: bencherdev/bencher@45d5d1d6d07b5aa58a2e792ef661137be0d197fe # main
+      - uses: bencherdev/bencher@af88570d35dd3e9e824d23b48dd247e585c1fa49 # main
       - name: Archive closed PR branch
         # PRs whose benchmarks never ran (e.g. release-plz PRs left awaiting
         # approval) have no Bencher branch, so a missing branch is not an error.
